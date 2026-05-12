@@ -13,14 +13,20 @@ import logging
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
+from contextlib import asynccontextmanager
 
-from ingest import ingest
+from ingest import ingest, auto_ingest
 from rag import answer as rag_answer
 from config import OLLAMA_MODEL, PDF_DIR
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
 
 os.makedirs(PDF_DIR, exist_ok=True)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    auto_ingest()
+    yield
 
 app = FastAPI(
     title="Local RAG API",
@@ -31,6 +37,7 @@ app = FastAPI(
         "2. `GET /ask?q=your question` — get an answer with page citations"
     ),
     version="2.0.0",
+    lifespan=lifespan,
 )
 
 

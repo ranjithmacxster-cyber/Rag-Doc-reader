@@ -54,28 +54,23 @@ ollama run tinyllama
 
 There are two main steps to use the system: Ingesting your data and running the API.
 
-### Step 1: Ingesting a PDF (CLI Method)
+### Step 1: Starting the Server
 
-You need to load your PDFs into the vector database before asking questions.
+The system will **automatically ingest** any PDFs found in `data/pdfs/` when you start the server for the first time.
 
-1.  Place your PDF inside the `data/pdfs/` directory (create it if it doesn't exist).
-2.  Run the ingest script from the `app/` directory:
+1. Place your PDF inside the `data/pdfs/` directory (create it if it doesn't exist).
+2. From inside the `app/` directory, start the FastAPI server:
 
 ```bash
 cd app
-python ingest.py ../data/pdfs/your_document.pdf
-```
-*(If you run `python ingest.py` without arguments, it looks for `../data/pdfs/sample.pdf` by default).*
-
-### Step 2: Starting the Server
-
-From inside the `app/` directory, start the FastAPI server:
-
-```bash
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 The API will be available at `http://localhost:8000`.
+
+*(Note: You can still run `python ingest.py` manually if you prefer).*
+
+
 
 ## 📖 API Usage
 

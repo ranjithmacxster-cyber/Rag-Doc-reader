@@ -109,6 +109,24 @@ def ingest(pdf_path: str) -> int:
     log.info(f"✅ Stored {len(all_chunks)} chunks from '{filename}'")
     return len(all_chunks)
 
+import glob
+
+def auto_ingest():
+    """
+    Checks if ChromaDB is empty. If it is, automatically ingests all PDFs in PDF_DIR.
+    """
+    if collection.count() > 0:
+        log.info("✅ Database already populated. Skipping auto-ingest.")
+        return
+
+    pdf_files = glob.glob(os.path.join(PDF_DIR, "*.pdf"))
+    if not pdf_files:
+        log.info("⚠️ No PDFs found in data/pdfs/ for auto-ingestion.")
+        return
+
+    log.info(f"🔄 Auto-ingesting {len(pdf_files)} PDFs...")
+    for pdf in pdf_files:
+        ingest(pdf)
 
 # ── CLI entry point ───────────────────────────────────────────────────────────
 if __name__ == "__main__":
